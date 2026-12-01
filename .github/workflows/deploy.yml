@@ -19,5 +19,5 @@ jobs:
             cd ~/project-deploy/email-notif-microservice
             git pull origin master
             cd ~/project-deploy
-            docker compose up -d --build email-notif-microservice
+            docker compose up -d --build email-service
             docker image prune -f
