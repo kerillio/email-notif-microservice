@@ -14,7 +14,7 @@ public class MailSenderService {
     private static final Logger log = LoggerFactory.getLogger(MailSenderService.class);
     private final JavaMailSender mailSender;
 
-    @Value("${spring.mail.username:noreply@study-project.local}")
+    @Value("${SMTP_USERNAME}")
     private String fromAddress;
 
     public MailSenderService (JavaMailSender mailSender) {
