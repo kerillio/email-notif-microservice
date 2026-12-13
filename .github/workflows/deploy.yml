@@ -16,8 +16,8 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
             set -e
-            cd ~/project-deploy/email-notif-microservice
+            cd ~/opt/app/email-notif-microservice
             git pull origin master
             cd ~/project-deploy
-            docker compose up -d --build email-service
+            docker compose -f docker-compose.prod.yml --env-file .env up -d --no-deps --force-recreate email-service
             docker image prune -f
